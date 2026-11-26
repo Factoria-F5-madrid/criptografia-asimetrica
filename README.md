@@ -8,18 +8,27 @@
 
 ## 📋 Índice
 
-1. [Introducción](#introducción)
-2. [Conceptos Fundamentales](#1-conceptos-fundamentales)
+- [Introducción](#introducción)
+
+1. [Conceptos Fundamentales](#1-conceptos-fundamentales)
    - [Función Hash](#-función-hash)
+     - [Ejemplos prácticos (Python y Node.js)](#ejemplos-prácticos)
    - [Criptografía Asimétrica vs Simétrica](#-criptografía-asimétrica-vs-criptografía-simétrica)
    - [Certificado Digital](#-certificado-digital)
-3. [Aplicaciones Prácticas](#2-aplicaciones-prácticas-de-estos-conceptos)
+2. [Aplicaciones Prácticas](#2-aplicaciones-prácticas-de-estos-conceptos)
    - [Contraseñas en Base de Datos](#-contraseñas-en-base-de-datos)
    - [SSH (Secure Shell)](#-ssh-secure-shell)
    - [HTTPS (HTTP Secure)](#-https-http-secure)
    - [Tokens JWT](#-tokens-jwt-json-web-tokens)
-4. [Reto Práctico](#4-reto-práctico)
-5. [Información Adicional](#5-información-adicional)
+     - [Ejemplo práctico: fuerza bruta de un JWT](bruteForceJWT/README.md)
+3. [Reto Práctico](#3-reto-práctico)
+   - [Reto de cifrado con GPG](cifrarmensaje/README.md)
+4. [Información Adicional](#4-información-adicional)
+   - [Diferencias entre GPG y OpenSSL](#-diferencias-entre-gpg-y-openssl)
+   - [Generar claves PEM con OpenSSL](#-generar-claves-pem-con-openssl)
+   - [Recursos Adicionales](#-recursos-adicionales)
+
+- [Conclusión](#conclusión)
 
 <br>
 <br>
@@ -28,14 +37,16 @@
 
 ## Introducción
 
-En este documento aprenderemos los conceptos fundamentales de criptografía y cómo se aplican en el mundo real para garantizar la seguridad digital. Comprenderemos la diferencia entre cifrado simétrico y asimétrico, funciones hash, y sus aplicaciones prácticas.
+Cambiar las contraseñas con regularidad, usar un gestor de contraseñas o activar la verificación en dos pasos son buenas prácticas, pero son solo la superficie de la seguridad digital. Este documento va un paso más allá: explora los **fundamentos de la criptografía** —el cifrado simétrico y asimétrico y las funciones hash— para entender *por qué* funcionan esas recomendaciones y cómo se aplican en el mundo real.
+
+Comprenderemos la diferencia entre cifrado simétrico y asimétrico, qué es una función hash y cómo todo ello sustenta la seguridad de contraseñas, SSH, HTTPS y los tokens JWT.
 
 > [!TIP]
 > 🎯 ¿Cuál es el objetivo principal de la criptografía en seguridad digital?
-> - 🔵 Hacer que los datos sean más rápidos de procesar
-> - 🔴 Proteger la confidencialidad, integridad y autenticidad de la información
-> - 🟢 Reducir el tamaño de los archivos
-> - 🟡 Hacer que los datos sean más fáciles de compartir
+> - 🔵 1. Hacer que los datos sean más rápidos de procesar
+> - 🔴 2. Proteger la confidencialidad, integridad y autenticidad de la información
+> - 🟢 3. Reducir el tamaño de los archivos
+> - 🟡 4. Hacer que los datos sean más fáciles de compartir
 
 <br>
 <br>
@@ -55,8 +66,8 @@ Una función hash es un algoritmo matemático que convierte datos de entrada de 
 - **Efecto avalancha**: Un pequeño cambio en la entrada produce un hash completamente diferente
 
 **Ejemplos de algoritmos hash:**
-- SHA-256 (Secure Hash Algorithm 256-bit)
-- bcrypt - Especializado para contraseñas
+- SHA-256 (Secure Hash Algorithm 256-bit). Una huella digital de 256 bits (32 bytes), representada habitualmente mediante 64 caracteres hexadecimales.
+- bcrypt - Especializado para contraseñas. Bcrypt combina tres elementos: la contraseña, un valor aleatorio denominado salt y un factor de coste computacional.
 
 **Aplicaciones:**
 - Almacenamiento seguro de contraseñas
@@ -90,10 +101,10 @@ console.log(`SHA-256: ${hashSha256}`);
 
 > [!TIP]
 > 🔐 ¿Cuál es la característica más importante de una función hash criptográfica?
-> - 🔵 Permite revertir el proceso para obtener los datos originales
-> - 🔴 Es unidireccional y no se puede revertir
-> - 🟢 Siempre produce una salida de longitud variable
-> - 🟡 Solo funciona con datos de texto plano
+> - 🔵 1. Permite revertir el proceso para obtener los datos originales
+> - 🔴 2. Es unidireccional y no se puede revertir
+> - 🟢 3. Siempre produce una salida de longitud variable
+> - 🟡 4. Solo funciona con datos de texto plano
 
 <br>
 <br>
@@ -104,7 +115,7 @@ console.log(`SHA-256: ${hashSha256}`);
 
 #### **Criptografía Simétrica:**
 - **Usa una sola clave** para cifrar y descifrar datos
-- **Ejemplos de algoritmos:** AES, DES, 3DES, ChaCha20
+- **Ejemplos actuales:** AES-GCM y ChaCha20-Poly1305, que proporcionan cifrado autenticado
 - **Ventajas:** Más rápida y eficiente
 - **Desventajas:** Requiere compartir la clave de forma segura
 - **Uso típico:** Cifrado de archivos
@@ -142,10 +153,10 @@ En la práctica, se suele combinar ambos tipos:
 
 > [!TIP]
 > 🔑 ¿Cuál es la principal diferencia entre criptografía simétrica y asimétrica?
-> - 🔵 La simétrica usa una sola clave, la asimétrica usa un par de claves
-> - 🔴 La asimétrica es más rápida que la simétrica
-> - 🟢 La simétrica es más segura que la asimétrica
-> - 🟡 Ambas requieren compartir la clave de forma segura
+> - 🔵 1. La simétrica usa una sola clave, la asimétrica usa un par de claves
+> - 🔴 2. La asimétrica es más rápida que la simétrica
+> - 🟢 3. La simétrica es más segura que la asimétrica
+> - 🟡 4. Ambas requieren compartir la clave de forma segura
 
 <br>
 <br>
@@ -154,11 +165,12 @@ En la práctica, se suele combinar ambos tipos:
 
 ### 🏛️ Certificado Digital
 
-Un certificado digital es un documento electrónico que asocia una clave pública con una identidad específica. La función clave es que una Autoridad de Certificación (CA) verifica tu identidad y garantiza que la clave pública pertenece realmente a la persona o entidad declarada. Lo emite una Autoridad de Certificación (CA) y contiene:
+Un certificado digital vincula una clave pública con un nombre de dominio o una identidad, y está firmado por una Autoridad de Certificación (CA). La CA valida los datos según el tipo de certificado:
 
-*   La clave pública del usuario.
-*   Datos identificativos del propietario.
-*   Firma digital de la Certification Authority que garantiza la autenticidad del certificado.
+* **DV (Domain Validation):** comprueba el control del solicitante sobre el dominio; no confirma por sí solo la identidad de una empresa.
+* **OV (Organization Validation) y EV (Extended Validation):** incluyen comprobaciones adicionales de la organización, según las políticas de validación aplicables.
+
+El certificado contiene la clave pública, el nombre validado y la firma de la CA, entre otros datos. Ningún nivel de validación garantiza que el sitio sea seguro o que su contenido sea legítimo.
 
 **Ya tenemos los tres pilares de la seguridad digital:**
 
@@ -170,10 +182,10 @@ Un certificado digital es un documento electrónico que asocia una clave públic
 
 > [!TIP]
 > 🏛️ ¿Qué garantiza un certificado digital emitido por una Autoridad de Certificación?
-> - 🔵 Que el contenido del certificado es confidencial
-> - 🔴 Que la clave pública pertenece realmente a la identidad declarada
-> - 🟢 Que el certificado nunca expirará
-> - 🟡 Que el propietario puede usar cualquier clave privada
+> - 🔵 1. Que el contenido del certificado es confidencial
+> - 🔴 2. Que la clave pública pertenece realmente a la identidad declarada
+> - 🟢 3. Que el certificado nunca expirará
+> - 🟡 4. Que el propietario puede usar cualquier clave privada
 
 <br>
 <br>
@@ -186,35 +198,46 @@ Un certificado digital es un documento electrónico que asocia una clave públic
 
 **Problema:** Almacenar contraseñas en texto plano es un riesgo de seguridad crítico.
 
-**Solución:** Usar funciones hash para almacenar solo el hash de la contraseña.
+**Solución:** Usar una función de derivación de claves diseñada para contraseñas, como bcrypt o Argon2id, y almacenar el hash resultante.
 
 ```sql
 -- ❌ INCORRECTO - Nunca almacenar contraseñas en texto plano
 INSERT INTO users (username, password) VALUES ('usuario', 'miContraseña123');
 
--- ✅ CORRECTO - Almacenar solo el hash
-INSERT INTO users (username, password_hash) VALUES ('usuario', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3');
+-- ✅ Guardar el hash generado por bcrypt o Argon2id en la aplicación
+INSERT INTO users (username, password_hash) VALUES ('usuario', :hash_generado);
+```
 
--- ✅✅ MEJOR TODAVÍA - Almacenar solo el hash
-hash('sha256', $salt1 . '123456'); // hash distinto
+Por ejemplo, en PHP:
+
+```php
+$hash = password_hash('miContraseña123', PASSWORD_BCRYPT);
 ```
 
 Ver base de datos
 
+![Captura de la tabla de usuarios en la base de datos](assets/password-hashes.png)
+
 **Proceso de verificación:**
 1. Usuario introduce contraseña
-2. Sistema genera hash de la contraseña introducida
-3. Compara con el hash almacenado en la base de datos
-4. Si coinciden, autenticación exitosa
+2. Sistema recupera el hash almacenado
+3. Verifica la contraseña introducida con la función correspondiente, por ejemplo `password_verify()` en PHP
+4. Si la verificación es correcta, autenticación exitosa
 
-Opción más segura y avanzada aplicar tambien un salt: un valor aleatorio añadido a la contraseña antes de hacer el hash, evita hashes iguales para contraseñas iguales, invalida rainbow tables (tablas de hashes precalculados) y aumenta el costo computacional para ataques por fuerza bruta.
+Funciones como bcrypt y Argon2id generan y gestionan un salt aleatorio para cada contraseña. El salt hace que contraseñas iguales produzcan hashes distintos y dificulta el uso de tablas precalculadas; el coste computacional contra intentos por fuerza bruta lo aporta el factor de coste de la función, no el salt por sí solo.
+
+**¿Dónde se guarda el salt?** En el resultado de bcrypt, junto con el coste y el hash, dentro de la misma cadena que se guarda en `password_hash`. Por ejemplo, su estructura es:
+
+```text
+$2y$12$[22 caracteres de salt][31 caracteres de hash]
+```
 
 > [!TIP]
 > 💾 ¿Por qué es peligroso almacenar contraseñas en texto plano en una base de datos?
-> - 🔵 Porque ocupan demasiado espacio de almacenamiento
-> - 🔴 Porque si alguien accede a la base de datos, puede ver todas las contraseñas
-> - 🟢 Porque las contraseñas se corrompen fácilmente
-> - 🟡 Porque es más lento procesar texto plano
+> - 🔵 1. Porque ocupan demasiado espacio de almacenamiento
+> - 🔴 2. Porque si alguien accede a la base de datos, puede ver todas las contraseñas
+> - 🟢 3. Porque las contraseñas se corrompen fácilmente
+> - 🟡 4. Porque es más lento procesar texto plano
 
 <br>
 <br>
@@ -304,14 +327,16 @@ HTTPS utiliza certificados SSL/TLS para cifrar la comunicación entre cliente y 
 - Ver detalles del certificado
 - Comprobar la autoridad certificadora
 
-**⚠️ Importante:** HTTPS no garantiza seguridad total por sí solo. El contenido puede seguir siendo vulnerable a otros ataques como phishing, donde puedes estar enviando información cifrada a un sitio falso que imita al legítimo. No es lo mismo una validación de dominio que una validación de empresa. (Es más caro)
+**⚠️ Importante:** HTTPS no garantiza seguridad total por sí solo. Un sitio de phishing también puede tener un certificado válido. DV comprueba el control del dominio; OV y EV incluyen comprobaciones adicionales de la organización, pero no garantizan que el sitio sea legítimo o inocuo. El precio del certificado depende del proveedor y de los servicios incluidos, y no es una medida directa de seguridad; existen certificados DV gratuitos.
+
+![Comparación de los certificados HTTPS de dos sitios web](assets/certificate-comparison.png)
 
 > [!TIP]
 > 🔒 ¿Qué garantiza HTTPS en una comunicación web?
-> - 🔵 Que el sitio web es completamente seguro contra todos los ataques
-> - 🔴 Que la comunicación entre cliente y servidor está cifrada
-> - 🟢 Que el servidor nunca puede ser hackeado
-> - 🟡 Que el usuario es anónimo
+> - 🔵 1. Que el sitio web es completamente seguro contra todos los ataques
+> - 🔴 2. Que la comunicación entre cliente y servidor está cifrada
+> - 🟢 3. Que el servidor nunca puede ser hackeado
+> - 🟡 4. Que el usuario es anónimo
 
 <br>
 <br>
@@ -327,7 +352,9 @@ Los tokens JWT son un estándar para transmitir información de forma segura ent
 header.payload.signature
 ```
 
-**⚠️ Importante:** El header y el payload no están cifrados, solo codificados en Base64. Es fácil extraer la información. La criptografía se aplica solo a la firma, que verifica que el contenido no ha sido alterado y que proviene de la fuente correcta. La firma se crea así: signature = RSA-SHA256(header.payload, privateKey)
+**⚠️ Importante:** En un JWT firmado (JWS), el header y el payload están codificados en Base64URL, no cifrados; cualquiera que tenga el token puede leerlos. La firma permite detectar modificaciones y verificar que se generó con la clave correspondiente. La entrada firmada es `Base64URL(header) + "." + Base64URL(payload)` y el algoritmo del header determina cómo se calcula la firma.
+
+**El salt de la contraseña no va en el JWT:** se guarda con el hash de la contraseña en la base de datos. La firma del token usa una clave de firma, no ese salt.
 
 **Herramienta para analizar JWT:** https://www.jwt.io/ (Ve el contenido del token)
 
@@ -336,197 +363,42 @@ header.payload.signature
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NzEyNjRhNWUyYzQ0MGM1ZDJhNjc4ZjIiLCJ1c2VybmFtZSI6Im1hdXJvODciLCJlbWFpbCI6Im1hdUBnbWFpbC5jb20iLCJpYXQiOjE3MjkyNTg2Nzh9.EholRD6IFwhW8XZxBhTzvqVqTzqindKqJUbPmVU7M34
 ```
 
-Clave: 123456789 (Descifrada con un programa en JS dentro del repo ;)
+Secreto de firma débil usado en el ejemplo: `123456789` (recuperado con el programa en JS del repositorio).
 
 **Algoritmos de firma:**
 
-1. **HS256 (HMAC-SHA256)**: Firma simétrica
-   - Usa la misma clave secreta para firmar y verificar
-   - Rápido y sencillo
-   - Requiere compartir la clave secreta
+1. **HS256 (HMAC usando SHA-256)**: Firma simétrica
+   - Usa el mismo secreto para firmar y verificar
+   - El secreto debe ser aleatorio y tener alta entropía
 
-2. **RS256 (RSA-SHA256)**: Firma asimétrica
-   - Firma con clave privada, verifica con clave pública
-   - Más seguro para entornos distribuidos
-   - Solo el emisor necesita la clave privada
+2. **RS256 (RSASSA-PKCS1-v1_5 usando SHA-256)**: Firma asimétrica
+   - Firma con la clave privada y verifica con la clave pública
+   - Permite distribuir la clave pública sin compartir la clave privada
+   - Es una firma, no un algoritmo de cifrado
 
 **Vulnerabilidades:**
 - **Fuerza bruta**: Si la clave secreta es débil. Si capturas el token puedes ir haciendo pruebas hasta conseguir la clave
 - **Exposición de tokens**: Si se interceptan en tránsito
 
-**⚠️ Importante:** Por eso es tan importante limitar el número de intentos de acceso a servicios, implementar rate limiting y monitorear intentos de acceso sospechosos.
+**⚠️ Importante:** El rate limiting reduce los intentos de autenticación en línea, pero no protege frente al análisis fuera de línea de un JWT capturado. Usa secretos de alta entropía para HS256, limita la vigencia de los tokens y evita exponerlos.
 
 > [!TIP]
 > 🎫 ¿Cuál es la diferencia principal entre JWT con HS256 y RS256?
-> - 🔵 HS256 es más rápido que RS256
-> - 🔴 HS256 usa firma simétrica, RS256 usa firma asimétrica
-> - 🟢 RS256 es más fácil de implementar
-> - 🟡 HS256 es más seguro para entornos distribuidos
+> - 🔵 1. HS256 es más rápido que RS256
+> - 🔴 2. HS256 usa firma simétrica, RS256 usa firma asimétrica
+> - 🟢 3. RS256 es más fácil de implementar
+> - 🟡 4. HS256 es más seguro para entornos distribuidos
 
 <br>
 <br>
 <br>
 <br>
 
-## 4. Reto Práctico
+## 3. Reto Práctico
 
-### 🎯 Objetivo
-Enviar un archivo cifrado donde escribas "qué te llevas" de esta sesión con la clave pública de Jorge Benítez para que solo él pueda descifrarlo. También puedes hacer lo mismo con un compi.
+Consulta el [reto práctico de cifrado con GPG](cifrarmensaje/README.md).
 
-### 🛠️ Instalación de GPG
-
-**Paso 1: Instalar GPG en tu sistema**
-```bash
-# Linux
-sudo apt install gnupg
-
-# macOS
-brew install gnupg
-
-# Windows
-# Descargar desde: https://www.gpg4win.org/get-gpg4win.html
-```
-
-### 🔑 Configuración Inicial
-
-**Paso 2: Generar tu par de claves**
-```bash
-gpg --gen-key
-# Te pedirá: nombre, apellido, correo electrónico y contraseña
-```
-
-**Paso 3: Verificar que las claves se crearon**
-```bash
-gpg --list-keys
-```
-
-### 📝 Pasos del Reto
-
-**Paso 4: Importar la clave pública de Jorge directamente**
-```bash
-# Crear un archivo con la clave pública
-cat > jorge_clave_publica.asc << 'EOF'
------BEGIN PGP PUBLIC KEY BLOCK-----
-Comment: GPGTools - https://gpgtools.org
-
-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
-=hMXW
------END PGP PUBLIC KEY BLOCK-----
-EOF
-
-# Importar la clave desde el archivo
-gpg --import jorge_clave_publica.asc
-```
-
-**Paso 5: Crear tu archivo de reflexión**
-```bash
-echo "Lo que me llevo de esta sesión..." > reto-minombre.txt
-```
-
-**Paso 6: Cifrar el archivo**
-```bash
-gpg --output reto-minombre.gpg --encrypt --recipient jorgebenitezlopez@gmail.com reto-minombre.txt
-```
-
-### 🔧 Comandos Adicionales Útiles
-
-**Exportar tu clave pública para compartirla:**
-```bash
-gpg --export -a "TuNombre" > clave_publica.asc
-```
-
-**Cifrar archivo para ti mismo:**
-```bash
-gpg --output archivo_cifrado.gpg --encrypt --recipient TuCorreo archivo.txt
-```
-
-**Descifrar archivo:**
-```bash
-gpg -d archivo_cifrado.gpg
-```
-
-> [!TIP]
-> 🎯 ¿Por qué es importante usar la clave pública correcta del destinatario al cifrar un archivo?
-> - 🔵 Para que el archivo se cifre más rápido
-> - 🔴 Para que solo el destinatario correcto pueda descifrarlo
-> - 🟢 Para que el archivo sea más pequeño
-> - 🟡 Para que el archivo se pueda abrir en cualquier sistema
-<br>
-<br>
-<br>
-<br>
-
-## 5. Información Adicional
+## 4. Información Adicional
 
 ### 🔄 Diferencias entre GPG y OpenSSL
 
@@ -540,16 +412,16 @@ gpg -d archivo_cifrado.gpg
 - Principalmente para SSL/TLS, certificados digitales y firmas criptográficas
 - Más estándar para certificados y comunicación SSL/TLS
 
-### 🔧 Conversión entre Formatos
+### 🔧 Generar claves PEM con OpenSSL
+
+Las claves OpenPGP de GPG no se convierten a PEM con `gpg --dearmor`: ese comando solo convierte una clave ASCII-armored a formato binario OpenPGP. Si necesitas claves PEM para OpenSSL, genera un par independiente:
 
 ```bash
-# Convertir clave GPG a formato PEM
-gpg --dearmor < clave_privada.asc > clave_privada.gpg
-openssl rsa -in clave_privada.gpg -out clave_privada.pem
+# Generar una clave privada RSA protegida con contraseña
+openssl genpkey -algorithm RSA -out clave_privada.pem -aes-256-cbc
 
-# Generar claves directamente con OpenSSL
-openssl genpkey -algorithm RSA -out clave_privada.pem -aes256
-openssl rsa -in clave_privada.pem -pubout -out clave_publica.pem
+# Obtener la clave pública correspondiente
+openssl pkey -in clave_privada.pem -pubout -out clave_publica.pem
 ```
 
 ### 📚 Recursos Adicionales
