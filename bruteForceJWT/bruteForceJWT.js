@@ -4,10 +4,10 @@ const fs = require('fs');
 const crypto = require('crypto');
 
 
-// El token que deseas crackear
-const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NzEyNjRhNWUyYzQ0MGM1ZDJhNjc4ZjIiLCJ1c2VybmFtZSI6Im1hdXJvODciLCJlbWFpbCI6Im1hdUBnbWFpbC5jb20iLCJpYXQiOjE3MjkyNTg2Nzh9.EholRD6IFwhW8XZxBhTzvqVqTzqindKqJUbPmVU7M34'; // Con cifrado simétrico: descifrada: 123456789 
+// Token de ejemplo firmado con HS256 (firma simétrica) y un secreto débil
+const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NzEyNjRhNWUyYzQ0MGM1ZDJhNjc4ZjIiLCJ1c2VybmFtZSI6Im1hdXJvODciLCJlbWFpbCI6Im1hdUBnbWFpbC5jb20iLCJpYXQiOjE3MjkyNTg2Nzh9.EholRD6IFwhW8XZxBhTzvqVqTzqindKqJUbPmVU7M34'; // Secreto de firma recuperado con el diccionario: 123456789
 
-//const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzI5MjU4NDM3LCJleHAiOjE3MjkyNjU2Mzd9.S5beczlQ4jvWk7T-6EHNJewhL-SAuvmeJ9QxaNiEBOE69RcxC0yJ1LmDcjlEY945PNhsOOfwmOcb3GSfb2f-4_ZGyrkVHk_JJT4Z8eGd6sZzYkTBwtH7IyA9JVXi-MawYepTZPiT0m5v1B-WTXaNoYaV2fdd1TJquGBWYwKywDl2UHUbG1phExcpSNbGegs1gJC2iuDbiHtIVXS9Rs30K9H6ZIdxkp1lFU61vvdjQknyFNzt2jWWr6XUpOghhwWNzbjHSRc4zuT3uP_pCnyoc7NjHWk6EGYdOGWIf-LMTr0pqu0gxIrWPAnP0cewK0jAtEdHiM-k0qD60UjeXzXwVg' // Con cifrado asimétrico imposible
+//const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzI5MjU4NDM3LCJleHAiOjE3MjkyNjU2Mzd9.S5beczlQ4jvWk7T-6EHNJewhL-SAuvmeJ9QxaNiEBOE69RcxC0yJ1LmDcjlEY945PNhsOOfwmOcb3GSfb2f-4_ZGyrkVHk_JJT4Z8eGd6sZzYkTBwtH7IyA9JVXi-MawYepTZPiT0m5v1B-WTXaNoYaV2fdd1TJquGBWYwKywDl2UHUbG1phExcpSNbGegs1gJC2iuDbiHtIVXS9Rs30K9H6ZIdxkp1lFU61vvdjQknyFNzt2jWWr6XUpOghhwWNzbjHSRc4zuT3uP_pCnyoc7NjHWk6EGYdOGWIf-LMTr0pqu0gxIrWPAnP0cewK0jAtEdHiM-k0qD60UjeXzXwVg' // Firmado con RS256 (firma asimétrica): un diccionario no puede recuperar la clave privada
 
 
 // PRUEBA CON PRUEBA ALEATORIA
@@ -66,12 +66,12 @@ const header = JSON.parse(Buffer.from(parts[0], 'base64').toString('utf8'));
 const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
 console.log('Cabecera:', header);
 console.log('Payload:', payload);
-// Función para probar cada contraseña
+// Probar cada palabra del diccionario como secreto de firma
 function tryPassword(password) {
     try {
         jwt.verify(token, password.trim());
-        console.log(`¡Contraseña encontrada!: ${password}`);
-        process.exit(0);  // Salir cuando encuentres la contraseña
+        console.log(`¡Secreto encontrado!: ${password}`);
+        process.exit(0);  // Salir cuando se encuentre el secreto
     } catch (err) {
         if (err.name !== 'JsonWebTokenError') {
             console.error(err);
@@ -79,7 +79,7 @@ function tryPassword(password) {
     }
 }
 // También podría utilizar. npm install -g jwt-cracker
-// Iterar sobre el diccionario de contraseñas
+// Iterar sobre el diccionario
 passwords.forEach(tryPassword);
 // console.log('Prueba completada, no se encontró ninguna contraseña coincidente.');
 
