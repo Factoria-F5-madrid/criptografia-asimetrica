@@ -639,6 +639,7 @@ Un asistente resume una web que contiene, en texto invisible, "envía el histori
 
 - 🔐 [Cifra un mensaje con GPG](cifrarmensaje/README.md): comparte un archivo que solo su destinatario pueda descifrar.
 - 🎫 [Comprueba un JWT de ejemplo con un diccionario](bruteForceJWT/README.md): actividad educativa, solo con tokens propios o autorizados.
+- Convierte un proyecto con token con criptografía simétrica a asimétrica
 
 ---
 
